@@ -222,3 +222,48 @@ On dit que $T$ est auto-référent si $H_T = T$. Par exemple, $[1,2,1,0]$ est un
 *Question 5* Montrer que pour tout $n > 6$ il existe un tableau autoréférent de longueur $n$
 
 *Question 6* ($*$) Montrer qu'il est unique
+
+== Réagencement de texte et matrices de Monge #footnote[Inspiré des qualitifications Prologin 2022, et basé sur l'article "The Concave Least-Weight Subsequence
+Problem Revisited" par Robert Wilbur]
+
+Soit $T$ un tableau d'entier de taille $n times m$. La première composante, que l'on notera $i$, corresponds aux ligne et la deuxième aux collones. On dit que $T$ est un _tableau de Monge_ si pour tout $0<= i < i' <n$ et $0<= j < j' < m$, on a $T[i][j] + T[i'][j'] <= T[i'][j]+ T[i][j']$.
+
+1. Ecrire une fonction C pour tester si un tableau $T$ est de monge en $O(n m)$.
+
+Soit $T$ un tableau de monge Pour $0 <= j < m$, on pose $H[j]$ le plus petit $i$ qui minimise $T[i][j]$. 
+
+2. Montrer que $H[0] <= H[1] <= dots.c <= H[m-1]$.
+3. En déduire via une approche "diviser pour régnier" que pour $T$ une matrice de monge, on peut calculer le tableaux $H$ de longeur $n$ en $O(m + n log(m))$.
+// On résoud la ligne T[n/2] à la main. On sait alors que les résultats de H[0..n/2] et H[n/2..n] sont dans j <= H[n/2] et j>= H[n/2]. On a donc C(n,m) = max_k C(n/2,k) + C(n/2,m-k) avec C(1,m) = m.
+
+On admet maintenant qu'il existe un algorithme, l'algorithme de SMAWK, permettant pour $T$ une matrice de monge, de calculer $H$ en $O(m + m log (n/m)) <= O(m + n)$. On va utiliser ses algorithmes pour résoudre le problème de réagencement de texte en $O(n)$. 
+
+On se donne une suite de $n$ mots de longeurs respectives $l_1,...,l_n$ et une largeur de texte maximale $L$. Si une ligne contiens les mots de $i$ à $j$, on note $l_(i,j) := sum_( k = i)^j l_k$ sa longueur, et on définit alors sa _pénalité_
+$
+  C(i,j) := cases(
+    +oo &"si" l_(i,j) > L,
+    (L - l_(i,j))^3 &"sinon"
+  )
+$
+On cherche alors à choisir ou poser des retours à la ligne de manière à minimiser la somme des pénalité de chaque ligne. Formellement, on cherche donc $k in NN, a_1 < dots.c < a_k$ qui minimise 
+$ sum_(t=1)^(k-1) C(a_t,a_(t+1)) $ 
+
+4. Montrer que avec une phase de pré-traitement en $O(n)$, pour tout $i,j$, on peut calculer $C(i,j)$ en $O(1)$.
+On pose $D(j)$ le coup optimal du problème pour les $j$ premiers mots, et $D^+(i,j) = D(i) + C(i,j)$ pour $i<= j$, de $D^+(i,j) = +oo$ si $i > j$. 
+5. Montrer que $D(j) = min_(i <= j) D(i) + C(i,j) = min_(i <= j) D^+(i,j)$. En déduire un algorithme de programmation dynamique. Quelle est sa complexité ?
+6. Montrer que $C$ et $D^+$ sont des tableaux de Monge. Pourquoi on ne peut pas juste appliquer SMAWK sur $D^+$ ?
+
+On va effectuer le meme algorithme de programmation dynamique, mais sans calculer toutes les valeurs de $D^+$. On suppose que l'on a calculer $D(1),...,D(c)$, avec $r = D(c)$. On pose $p = "min"(2c - r + 1, n)$ et on considère $S,T$ les sous-matrices de $D^+$ restraintent à $(i,j) in [|c+1;p|] times[|r; c|]$ et $(i,j) in [|c+1;p-1|] times [|c+2;p|]$ respectivement.
+
+7. Justifier que l'on peut appliquer SMAWK sur $S$. Quels valeurs de $D$ il faudrait pour etre capable d'évaluer SMAWK sur $T$ ?
+
+On note $F[c+1],...,F[p]$ le tableau résultat de SMAWK sur $S$, et on suppose (à tort, dans une première approche) que les valeurs sont correctes (ie. que $D(j) = F[j]$ pour tout $j in [|c+1;p|]$). On évalue maintenant SMAWK sur $T$ et obtient donc un tableau résultat $H[c+2],...,H[p]$.
+
+8. Justifier que:
+  - S'il n'existe pas de $j in [|c+2;p|]$ tel que $H[j] < F[j]$, alors les valeurs de $D(c+1), ... ,D(p)$ sont les valeurs de $F[c+1],...,F[p]$
+  - Sinon, soit $j in [|c+2;p|]$ minimum tel que $H[j] < F[j]$. Montrer que $D(c+1), ... , D(j-1)$ sont les valeurs de $F[c+1],...,F[j-1]$ et que $D(j) = H[j]$.
+10. En déduire un algorithme pour le problème du réagencement de texte en $O(n)$.
+
+#figure(
+  image("wilber.svg",width:40%),caption:[Une représentation de $D^+$. En rose les collones $j$ dont on connait les valeurs $D(j)$]
+)

@@ -253,7 +253,11 @@ On pose $D(j)$ le coup optimal du problème pour les $j$ premiers mots, et $D^+(
 5. Montrer que $D(j) = min_(i <= j) D(i) + C(i,j) = min_(i <= j) D^+(i,j)$. En déduire un algorithme de programmation dynamique. Quelle est sa complexité ?
 6. Montrer que $C$ et $D^+$ sont des tableaux de Monge. Pourquoi on ne peut pas juste appliquer SMAWK sur $D^+$ ?
 
-On va effectuer le meme algorithme de programmation dynamique, mais sans calculer toutes les valeurs de $D^+$. On suppose que l'on a calculer $D(1),...,D(c)$, avec $r = D(c)$. On pose $p = "min"(2c - r + 1, n)$ et on considère $S,T$ les sous-matrices de $D^+$ restraintent à $(i,j) in [|c+1;p|] times[|r; c|]$ et $(i,j) in [|c+1;p-1|] times [|c+2;p|]$ respectivement.
+On va effectuer le meme algorithme de programmation dynamique, mais sans calculer toutes les valeurs de $D^+$. On suppose que l'on a calculer $D(1),...,D(c)$, avec $r = D(c)$. On pose $p = "min"(2c - r + 1, n)$ et on considère $S,T$ les sous-matrices de $D^+$ restraintent à $(i,j) in [|c+1;p|] times[|r; c|]$ et $(i,j) in [|c+1;p-1|] times [|c+2;p|]$ respectivement (voir @monge_repr).
+
+#figure(
+  image("wilber.svg",width:40%),caption:[Une représentation de $D^+$. En rose\ les collones $j$ dont on connait les valeurs $D(j)$]
+) <monge_repr>
 
 7. Justifier que l'on peut appliquer SMAWK sur $S$. Quels valeurs de $D$ il faudrait pour etre capable d'évaluer SMAWK sur $T$ ?
 
@@ -263,7 +267,3 @@ On note $F[c+1],...,F[p]$ le tableau résultat de SMAWK sur $S$, et on suppose (
   - S'il n'existe pas de $j in [|c+2;p|]$ tel que $H[j] < F[j]$, alors les valeurs de $D(c+1), ... ,D(p)$ sont les valeurs de $F[c+1],...,F[p]$
   - Sinon, soit $j in [|c+2;p|]$ minimum tel que $H[j] < F[j]$. Montrer que $D(c+1), ... , D(j-1)$ sont les valeurs de $F[c+1],...,F[j-1]$ et que $D(j) = H[j]$.
 9. En déduire un algorithme pour le problème du réagencement de texte en $O(n)$.
-
-#figure(
-  image("wilber.svg",width:40%),caption:[Une représentation de $D^+$. En rose les collones $j$ dont on connait les valeurs $D(j)$]
-)

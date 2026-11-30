@@ -71,7 +71,7 @@ Soit $L_1, L_2$ deux listes triées. Proposer un algoritme en OCaml qui calcule 
 
 Proposer un algorithme qui prend un tableau d'entiers $T$ de longueur $N$ et qui en $O(n)$ renvoie $sum_(0<=j<i<n) T[i]-T[j]$
 
-_On peut facilement transformer cet exercice en un autre en changeant la formule_
+_On peut facilement transformer cet exercice en un autre en changeant la formule._
 
 == Base $-2$#footnote[Informatique MP2I-MPI Tout-en-un]
 
@@ -97,6 +97,13 @@ void add(int* t, int N, int k) {
   }
 }
 ```]]
+
+== Porté disparu
+
+Soit $n in NN$ et $M in [|1; n|]$, on suppose qu'on a tableau $T$ de longeur $n-1$ contenant tout les entiers de $[|1;n|]\\{M}$. Notre but est de retrouver l'unique entier manquant $M$ de $T$.
+
+1. Montrer que si on nous donne $T$, on peut le faire en $O(n)$. 
+2. Cette fois-ci, on ne dispose pas de $T$, mais d'une fonction $f: NN^2 --> {0,1}$ tel que $f(i,j)$ renvoie le $j$-ème bit de poid faible de $T[i]$ en $O(1)$. Montrer que l'on peut quand meme retrouver $M$ en $O(n)$.
 
 == Permutation suivante
 On représente une permutation $sigma$ comme un tableau $T$ de longueur $n$ tel que $forall i<N, T[i] = sigma(i)$
@@ -234,11 +241,11 @@ _Info bonus:_ Sachez que l'on peut définir de telle listes en OCaml~! Le code s
 
 Soit $T$ un tableau d'entier positif de taille $N$ représenté en $C$. On suppose qu'un unique élément est contenu un nombre impair de fois, tout les autres sont contenus un nombre pair.
 
-1. Donner un algorithme qui calcule cet élément en $O(N)$ et $O(1)$ mémoire. _Ind: penser à l'opération de XOR._
+1. Donner un algorithme qui calcule cet élément en $O(N)$ et $O(1)$ mémoire. _Ind: penser à l'opération XOR._
 
 Soit $p in PP$ un nombre premier. On suppose que tous les entiers ont un nombre d'occurences dans $T$ qui sont un multiple de $p$, sauf un entier qui apparaît exactement une fois.
 
-2. Trouver un algorithme en $O(N)$ qui trouve cet entier.
+2. Trouver un algorithme en $O(N)$ de temps et $O(1)$ de mémoire qui trouve cet entier.
 
 == Tableaux auto-référents
 

@@ -262,7 +262,7 @@ On note $F[c+1],...,F[p]$ le tableau résultat de SMAWK sur $S$, et on suppose (
 8. Justifier que:
   - S'il n'existe pas de $j in [|c+2;p|]$ tel que $H[j] < F[j]$, alors les valeurs de $D(c+1), ... ,D(p)$ sont les valeurs de $F[c+1],...,F[p]$
   - Sinon, soit $j in [|c+2;p|]$ minimum tel que $H[j] < F[j]$. Montrer que $D(c+1), ... , D(j-1)$ sont les valeurs de $F[c+1],...,F[j-1]$ et que $D(j) = H[j]$.
-10. En déduire un algorithme pour le problème du réagencement de texte en $O(n)$.
+9. En déduire un algorithme pour le problème du réagencement de texte en $O(n)$.
 
 #figure(
   image("wilber.svg",width:40%),caption:[Une représentation de $D^+$. En rose les collones $j$ dont on connait les valeurs $D(j)$]

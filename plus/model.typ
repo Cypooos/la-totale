@@ -31,7 +31,8 @@ Soit $T$ une théorie du 1er ordre cohérente dans un langage $cal(L)$. On pose 
 
 == Cloture par ordinal interne 
 
-Soit $A$ un ensemble. Montrer qu'il existe un unique ensemble $B$ tel que $B = { x in A | x subset.eq B}$
+Soit $A$ un ensemble. Montrer qu'il existe un unique ensemble $B$ tel que
+$ B = { x in A | x subset.eq B} $
 /*
   - L'équation reviens à $B = P(B) sect A$ (un point-fixe de $X |-> P(X) sect A$)
   - On peut montrer que $B$ est transitif et inclus dans $A$
@@ -46,14 +47,14 @@ Soit $A$ un ensemble. Montrer qu'il existe un unique ensemble $B$ tel que $B = {
 
 == Fonctions périodiques bizarres
 
-1. Montrer qu'il existe $f,g : RR --> RR$ tout deux périodiques telle que $forall x in RR, f(x) + g(x) = x$. _On pourra considérer une base de $RR$ comme $QQ$-espace vectoriel._
-2. Montrer que pour tout polynome $P in RR[X]$ de degrée $n$ il existe $f_1,...,f_n : RR --> RR$ toutes périodiques telles que $forall x in RR, sum_i f_i(x) = P(x)$.
+1. Montrer qu'il existe $f,g : RR --> RR$ toutes deux périodiques telle que $forall x in RR, f(x) + g(x) = x$. _On pourra considérer une base de $RR$ comme $QQ$-espace vectoriel._
+2. Montrer que pour tout polynome $P in RR[X]$ de degrée $n$ il existe $f_1,...,f_(n+1) : RR --> RR$ toutes périodiques telles que $forall x in RR, sum_i f_i (x) = P(x)$.
 3. On pose $Delta_a (f) := x |-> f(x) - f(x-a)$. Montrer que $exp$ ne peut pas etre écrite comme somme finie de fonctions périodiques.
 
 
 == ZF intuitioniste et le tiers exclu
 
-On considère les axiomes de ZF en logique intuitioniste. Les axiomes de ZF ne permettent pas de prouver le tiers exclu.
+On considère les axiomes de ZF en logique intuitioniste. Les axiomes de ZF ne permettent pas de prouver le tiers exclu. _Je ne suis pas sure de cet exercice._
 
 1. Montrer le tiers exclu est équivalent à $forall X subset.eq {*}, X = emptyset or X = {*}$.
 2. Montrer que l'axiome du choix implique le tiers-exclu.\

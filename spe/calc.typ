@@ -92,15 +92,15 @@ On identifiera d'ailleurs tout entier $n in ZZ$ à sa représentation en OCaml: 
 
 
 Soit $U subset.eq ZZ$, on dit qu'un programme OCaml `p : int -> bool` est _caractéristique de $U$_ lorsque pour tout $x in ZZ$ $f_p (x) = 1$ ssi $x in U$.\
-On dit que $U$ est un ouvert lorsqu'il existe un programme caractéristique de $U$.\
-On dit que $U$ est un fermé lorsque son complémentaire $ZZ \\ U$ est un ouvert.
+On dit que $U$ est un ouvert calculatoire lorsqu'il existe un programme caractéristique de $U$.\
+On dit que $U$ est un fermé calculatoire lorsque son complémentaire $ZZ \\ U$ est un ouvert calculatoire.
 
-1. Montrer que $ZZ$ est un ouvert, est-il également un fermé ?
-2. Montrer que tout ouvert est fermé
-3. Soit $U subset.eq ZZ$ un ouvert, `h: int -> int` une fonction terminant sur toute entrée, montrer que l'image réciproque $f_h^(-1)(U)$ de $U$ par $f_h$ est un ouvert.
-4. Montrer qu'une union finie d'ouverts est ouverte. Qu'en est-il pour une intersection finie ? Une union dénombrable ?
-On dit que $U subset.eq ZZ$ est compact s'il existe un programme `p : (int -> bool) -> bool` terminant sur toute entrée et tel que pour tout `h : int -> bool`, `p h` vaut `true` ssi pour tout $x in U$, $f_h (x) = 1$.
-5.Montrer la caractérisation suivante des compacts: $U subset.eq ZZ$ est compact ssi $U$ est borné.
+1. Montrer que $ZZ$ est un ouvert calculatoire, est-il également un fermé calculatoire ?
+2. Montrer que tout ouvert calculatoire est un fermé calculatoire
+3. Soit $U subset.eq ZZ$ un ouvert calculatoire, `h: int -> int` une fonction terminant sur toute entrée, montrer que l'image réciproque $f_h^(-1)(U)$ de $U$ par $f_h$ est un ouvert calculatoire.
+4. Montrer qu'une union finie d'ouverts calculatoires est un ouvert calculatoire. Qu'en est-il pour une intersection finie ? Une union dénombrable ?
+On dit que $U subset.eq ZZ$ est un compact calculatoire lorsqu'il existe un programme `p : (int -> bool) -> bool` terminant sur toute entrée et tel que pour tout `h : int -> bool`, `p h` vaut `true` ssi pour tout $x in U$, $f_h (x) = 1$.\
+5.Montrer la caractérisation suivante des compacts calculatoires: $U subset.eq ZZ$ est un compact calculatoire ssi $U$ est borné.
 
 == Existence d'une quine
 Donner un code OCaml non vide $w in "ASCII"^*$ tel que l'exécution de ce code affiche le `string` $w$.

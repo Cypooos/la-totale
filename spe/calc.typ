@@ -27,21 +27,21 @@ Montrer que les problèmes sont indécidables:
 
 On considère la grammaire $G$ suivante (en gras les symboles non terminaux)~:
 $
-bold(S) --> &"bool f (bool x[]) {" bold(I) " return false ;}"\
-bold(E) --> &"true" | "false" | bold(V) | bold(E) "==" bold(E)  \
-bold(V) --> &"x[i]" &forall i in NN \
-bold(I) --> &"return" bold(E) " ;" | bold(B) | bold(C)\
-bold(B) --> &"while ("bold(E)") {"bold(I)"}"\
-bold(C) --> &"if ("bold(E)") {"bold(I)"} else {"bold(I)"}"
+  bold(S) --> & "bool f (bool x[]) {" bold(I) " return false ;}" \
+  bold(E) --> & "true" | "false" | bold(V) | bold(E) "==" bold(E) \
+  bold(V) --> & "x[i]"                                            & forall i in NN \
+  bold(I) --> & "return" bold(E) " ;" | bold(B) | bold(C) \
+  bold(B) --> & "while ("bold(E)") {"bold(I)"}" \
+  bold(C) --> & "if ("bold(E)") {"bold(I)"} else {"bold(I)"}"
 $
 
-On considère $L_"bool" = L(G)$ et $L_"bool bool"$ le langage engendrée par $G$ sans la dérivation $B$. 
+On considère $L_"bool" = L(G)$ et $L_"bool bool"$ le langage engendrée par $G$ sans la dérivation $B$.
 
 1. Est-ce que le problème suivant est décidable~?
-  - *Entrée:*$kappa in L_"bool bool"$, 
+  - *Entrée:*$kappa in L_"bool bool"$,
   - *Sortie:* Est-ce que $kappa(x)$ termine (avec ou sans erreur) pour tout $x$~?
 2. Soit $eta$ obtenue à partir de $bold(E)$. Montrer qu'il existe une formule $psi_eta$ tel que pour tout $nu$ une valuation, $psi_eta (nu)$  correspond à la valuer de sortie de $eta$ pour $x[i] = nu(X_i)$
-3. Donner une formule équivalente à ce code 
+3. Donner une formule équivalente à ce code
   ```c
   if (x[0]) {
     if (x[0] == x[1]) {return false;}
@@ -51,13 +51,13 @@ On considère $L_"bool" = L(G)$ et $L_"bool bool"$ le langage engendrée par $G$
   }
   ```
 4. Est-ce que le problème suivant est décidable~?
-  - *Entrée:*$kappa in L_"bool"$, 
+  - *Entrée:*$kappa in L_"bool"$,
   - *Sortie:* Est-ce que $kappa(x)$ termine pour tout $x$~?
 5. Est-ce que le problème suivant est décidable~?
-  - *Entrée:*$kappa in L_"bool"$, 
+  - *Entrée:*$kappa in L_"bool"$,
   - *Sortie:* Est-ce qu'il existe $x$ tel que $kappa(x)$ termine~?
 
-== Entrée bornée 
+== Entrée bornée
 Montrer que le problème suivant est indécidable:
 - *Entrée:* Une fonction calculable $P : NN -> NN$ qui termine toujours.
 - *Sortie:* Est-ce qu'il existe un $n$ tel que $P(n) = 0$~?
@@ -85,6 +85,23 @@ exec(w, w, g(w)) = P (w), et f (w) est définit de telle sorte que exec(w, w, g(
 P (w) 6 = f (w).
 */
 
+== Topologie et Sémantique #footnote[tiré de la partie III du sujet d'informatique fondamentale 2020 https://diplome.di.ens.fr/informatique-ens/annales/2020_InfoF.pdf]
+_Note: Dans tout cet exercice on négligera toute considération liée à la « finitude » d'OCaml, on supposera notamment que le type `int` permet d'encoder l'ensemble des nombres entiers $ZZ$.\
+On identifiera d'ailleurs tout entier $n in ZZ$ à sa représentation en OCaml: `n: int`.\
+À toute fonction OCaml qui termine sur toutes ses entrées `p : int -> int` (resp. `p: int -> bool`) on associe l'application $f_p : ZZ -> ZZ$ (resp. $f_p : ZZ -> {0,1}$) telle que pour tout $x in ZZ$, $f(x)$ est la valeur de `p x`._\
+
+
+Soit $U subset.eq ZZ$, on dit qu'un programme OCaml `p : int -> bool` est _caractéristique de $U$_ lorsque pour tout $x in ZZ$ $f_p (x) = 1$ ssi $x in U$.\
+On dit que $U$ est un ouvert calculatoire lorsqu'il existe un programme caractéristique de $U$.\
+On dit que $U$ est un fermé calculatoire lorsque son complémentaire $ZZ \\ U$ est un ouvert calculatoire.
+
+1. Montrer que $ZZ$ est un ouvert calculatoire, est-il également un fermé calculatoire ?
+2. Montrer que tout ouvert calculatoire est un fermé calculatoire
+3. Soit $U subset.eq ZZ$ un ouvert calculatoire, `h: int -> int` une fonction terminant sur toute entrée, montrer que l'image réciproque $f_h^(-1)(U)$ de $U$ par $f_h$ est un ouvert calculatoire.
+4. Montrer qu'une union finie d'ouverts calculatoires est un ouvert calculatoire. Qu'en est-il pour une intersection finie ? Une union dénombrable ?
+On dit que $U subset.eq ZZ$ est un compact calculatoire lorsqu'il existe un programme `p : (int -> bool) -> bool` terminant sur toute entrée et tel que pour tout `h : int -> bool`, `p h` vaut `true` ssi pour tout $x in U$, $f_h (x) = 1$.\
+5.Montrer la caractérisation suivante des compacts calculatoires: $U subset.eq ZZ$ est un compact calculatoire ssi $U$ est borné.
+
 == Existence d'une quine
 Donner un code OCaml non vide $w in "ASCII"^*$ tel que l'exécution de ce code affiche le `string` $w$.
 
@@ -92,12 +109,12 @@ Donner un code OCaml non vide $w in "ASCII"^*$ tel que l'exécution de ce code a
 
 1. Rappeler la représentation binaire des flottants en machine.
 
-Les flottants machine ne peuvent pas représenter tout les nombres décimaux qui existe, et encore moins tout les réel. On introduit ici une autre manière de représenter plus de réels via des fonctions. 
+Les flottants machine ne peuvent pas représenter tout les nombres décimaux qui existe, et encore moins tout les réel. On introduit ici une autre manière de représenter plus de réels via des fonctions.
 
 Un réel $x in [0,1[$ est dit _calculable au sens de Cauchy_ s'il existe un programme $P : NN -> QQ$
 tel que, pour tout $n in NN$,
 $
-abs(P(n) - x) <= 2^(-n).
+  abs(P(n) - x) <= 2^(-n).
 $
 On dit alors que $P$ est un _nom de Cauchy_ de $x$. On note $KK$ l'ensemble des réels calculables.
 
@@ -112,7 +129,7 @@ On dit qu'un problème de décision est _semi-décidable_ s'il existe un algorit
 - $A$ répond VRAI sur toutes les instances positives
 - $A$ répond FAUX ou ne termine pas sur toutes les instances négatives.
 
-5. Montrer que le problème suivant est semi-décidable : 
+5. Montrer que le problème suivant est semi-décidable :
   - *Entrée:* $x,y in [0;1[$ représenté par leur nom de Cauchy.
   - *Sortie* Est-ce que $x < y$ ?
 6. Montrer qu'il existe des réels qui ne sont pas calculable.
@@ -123,7 +140,7 @@ On étudie maintenant les réels calculable sur tout $RR$ et pas que $[0;1[$. On
 8. $(*)$ Est-ce qu'il existe un algorithme $A : NN --> KK$ tel que $(A(n))_(n in NN)$ forme une base de $KK$ en tant que $QQ$-espace vectoriel?
 
 
-== Représentation d'ensembles infini 
+== Représentation d'ensembles infini
 
 On se propose ici de créer une structure de données permettant de représenter un ensemble infini sous la forme d’une fonction de `'a -> bool` déterministe et qui *termine toujours*. On définit donc le type suivant en OCaml:
 

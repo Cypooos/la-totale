@@ -16,6 +16,11 @@
 *Question de Cours*
 - Montrer qu’un couplage est maximum si et seulement s’il n’existe pas de chemin alternant augmentant pour ce couplage.
 - Montrer qu'un graphe est biparti ssi il ne contient pas de cycles impair
+- Montrer que $|E| = sum_(x in V) deg x$.
+
+*Questions Classique*
+- Montrer que si tout les sommets d'un graphe sont pair, alors il existe un circuit passant une unique fois par chaque arette.
+- Montrer que si tout les sommets d'un graphe biparti sont de meme degrée, alors les deux parties contiennent le meme nombre de sommets.
 
 == Graphes à unique sortie 
 
@@ -273,6 +278,26 @@ Un graphe $G = (V_G, E_G)$ est dit $d$-dégénéré s'il existe un ordre $v_1,..
 *Question 4* Donner un algo polynomial qui prend un graphe $d$-dégénéré et renvoie $(d+1)$-coloration
 // prend degré <= d et met à la fin pour avoir l'ordre.
 // à partir de l'ordre, glouton.
+
+== Couplage pour les graphes biparti réguliers #footnote[Partiel Algo ENS Lyon 2026, tiré de Alon 2003]
+
+Un graphe est dit $d$-régulier si tout les sommets sont de degrée $d$. Un _multigraphe_ est un graphe ou l'on peut avoir plusieurs aretes entre deux sommets. Un graphe est dit _eulérien_ s'il existe un circuit passant par chaque arette une unique fois.
+
+1. Montrer qu'un multigraphe coonnexe est eulérien ssi chaque sommet est de degrée pair.#footnote[Le degrée est compté avec multiplicité: si $u$ à 3 aretes avec $v$ et 1 arete avec $x$, il a degrée 4.]
+2. En déduire que l'on peut orienter un multigraphe eulérien (transformer chaque arette en une arette dirigé) de manière à ce que pour chaque sommet, le degrée entrant est la meme chose que le degrée sortant.
+3. En déduire que si $G$ est un multigraphe biparti dont chaque sommet est de degrée pair, alors on peut trouver une partition de ses arettes $E = E_1 union.sq E_2$ telle pour chaque sommet $u$, le degrée dans $E_1$ est la moitié du degrée dans $E$. 
+
+_On admet l'existence d'un algorithme calculant cette partition en $O(|V| + |E|)$ pour $G = (V,E)$ un multigraphe._
+
+4. Soit $k in NN$ et $G$ un graphe $2^k$-régulier. Montrer que pour tout $e in E(G)$ il y a un algorithme qui calcule un couplage parfait $M$ de $G$ telle que $e in M$. Quelle est sa complexité?
+5. Montrer que pour tout $d in NN^*$, si $G$ est un graphe biparti $d$-régulier avec $V = V_1 union.sq V_2$ sa partition, alors $|V_1| = |V_2|$.
+
+On considère $G$ un graphe $3$-régulier biparti à $2n$ sommets. On choisi le minimal $k$ tel que $2^k > 2n$ et on pose $2^k = 3q + r$ la division euclidienne de $2^k$ par $3$. On transforme alors chaque arette de $G$ en $q$ arettes : chaque sommet à maintenant degrée $3q$.
+
+6. Montrer que l'on peut ajouter des arettes et sommets à $G$ pour obtenir $G'$ tel que chaque sommet à degrée $2^k$ et tel que à partir d'un couplage parfait de $G'$ on puisse obtenir un couplage parfait de $G$.
+7. On représente un multigraphe via un graphe classique et des poids sur les arrettes qui indique leur mulitplicité. En déduire un algorithme en $O(n log n)$ pour calculer un couplage parfait dans un graphe biparti 3-régulier. 
+8. Généraliser l'exercice en donnant un algorithme pour n'importe quel graphe $d$-régulier biparti.
+
 
 == Coeur de $k$-domination #footnote[InfoFonda 2026 partie IV]
 

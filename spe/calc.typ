@@ -85,23 +85,6 @@ exec(w, w, g(w)) = P (w), et f (w) est définit de telle sorte que exec(w, w, g(
 P (w) 6 = f (w).
 */
 
-== Topologie et Sémantique #footnote[tiré de la partie III du sujet d'informatique fondamentale 2020 https://diplome.di.ens.fr/informatique-ens/annales/2020_InfoF.pdf]
-_Note: Dans tout cet exercice on négligera toute considération liée à la « finitude » d'OCaml, on supposera notamment que le type `int` permet d'encoder l'ensemble des nombres entiers $ZZ$.\
-On identifiera d'ailleurs tout entier $n in ZZ$ à sa représentation en OCaml: `n: int`.\
-À toute fonction OCaml qui termine sur toutes ses entrées `p : int -> int` (resp. `p: int -> bool`) on associe l'application $f_p : ZZ -> ZZ$ (resp. $f_p : ZZ -> {0,1}$) telle que pour tout $x in ZZ$, $f(x)$ est la valeur de `p x`._\
-
-
-Soit $U subset.eq ZZ$, on dit qu'un programme OCaml `p : int -> bool` est _caractéristique de $U$_ lorsque pour tout $x in ZZ$ $f_p (x) = 1$ ssi $x in U$.\
-On dit que $U$ est un ouvert calculatoire lorsqu'il existe un programme caractéristique de $U$.\
-On dit que $U$ est un fermé calculatoire lorsque son complémentaire $ZZ \\ U$ est un ouvert calculatoire.
-
-1. Montrer que $ZZ$ est un ouvert calculatoire, est-il également un fermé calculatoire ?
-2. Montrer que tout ouvert calculatoire est un fermé calculatoire
-3. Soit $U subset.eq ZZ$ un ouvert calculatoire, `h: int -> int` une fonction terminant sur toute entrée, montrer que l'image réciproque $f_h^(-1)(U)$ de $U$ par $f_h$ est un ouvert calculatoire.
-4. Montrer qu'une union finie d'ouverts calculatoires est un ouvert calculatoire. Qu'en est-il pour une intersection finie ? Une union dénombrable ?
-On dit que $U subset.eq ZZ$ est un compact calculatoire lorsqu'il existe un programme `p : (int -> bool) -> bool` terminant sur toute entrée et tel que pour tout `h : int -> bool`, `p h` vaut `true` ssi pour tout $x in U$, $f_h (x) = 1$.\
-5.Montrer la caractérisation suivante des compacts calculatoires: $U subset.eq ZZ$ est un compact calculatoire ssi $U$ est borné.
-
 == Existence d'une quine
 Donner un code OCaml non vide $w in "ASCII"^*$ tel que l'exécution de ce code affiche le `string` $w$.
 
@@ -140,18 +123,22 @@ On étudie maintenant les réels calculable sur tout $RR$ et pas que $[0;1[$. On
 8. $(*)$ Est-ce qu'il existe un algorithme $A : NN --> KK$ tel que $(A(n))_(n in NN)$ forme une base de $KK$ en tant que $QQ$-espace vectoriel?
 
 
-== Représentation d'ensembles infini
+== Représentation d'ensembles infini #footnote[Sujet de Codaline, avec des questions mergée de InfoF 2020 proposées par Milan-Torres]
 
-On se propose ici de créer une structure de données permettant de représenter un ensemble infini sous la forme d’une fonction de `'a -> bool` déterministe et qui *termine toujours*. On définit donc le type suivant en OCaml:
+On se propose ici de créer une structure de données permettant de représenter un ensemble (fini ou infini) de `'a` sous la forme d’une fonction de `'a -> bool` déterministe et qui *termine toujours*. On définit donc le type suivant en OCaml:
 
 ```ml
 type 'a set = 'a -> bool;;
 ```
 
-1. Donner un ensemble $A subset.eq NN$ que l’on ne pourra pas représenter avec notre structure. Le nombre d’ensembles non représentable est-t’il fini~? Dénombrable~? Indénombrable~?
-2. Montrer que la fonction ```ml val is_empty: int set -> bool``` qui à un ensemble donné indique s'il est vide ou non n'est pas calculable.
-3. Soit ```ml val P: int set set```, montrer qu’il existe un $N in NN$ tel que pour tout ```ml val x: int set```, dans le calcul de `P x`, `P` n'évalue `x` que sur entrées inférieure à $N$. Est-ce vrai avec ```ml val P: (int -> int) set```~?
-4. ($*$) Montrer que la fonction ```ml val is_empty: int set set -> bool``` qui à un ```ml int set set``` donné indique s'il est vide ou non est calculable.
+On dit qu'un ensemble $U subset.eq NN$ est représentable s'il existe une fonction `f : int set` qui le représente (on ignorera les considérations concernant la finitude du type `int` en OCaml).
+1. Montrer que $NN$, $2 NN = { 2 n : n in NN}$ et $PP := { p in NN | p "est un nombre premier"}$ sont des ensembles représentables.
+2. Donner un ensemble $A subset.eq NN$ que l’on ne pourra pas représenter avec notre structure. Le nombre d’ensembles non représentable est-t’il fini~? Dénombrable~? Indénombrable~?
+3. Montrer que la fonction ```ml val is_empty: int set -> bool``` qui à un ensemble donné indique s'il est vide ou non n'est pas calculable.
+4. Soit $U subset.eq NN$ un ensemble représenté par ```ml val u : int set```, et soit ```val h: int -> int``` une fonction terminant sur toute entrée, montrer que l'image réciproque $h^(-1)(U)$ de $U$ est représentable, avec $h$ la fonction représenté par `h`.
+5. Soit ```ml val P: int set set```, montrer qu’il existe un $N in NN$ tel que pour tout ```ml val x: int set```, dans le calcul de `P x`, `P` n'évalue `x` que sur entrées inférieure à $N$. Est-ce vrai avec ```ml val P: (int -> int) set```~?
+6. ($*$) Montrer que la fonction ```ml val is_empty: int set set -> bool``` qui à un ```ml int set set``` donné indique s'il est vide ou non est calculable.
+
 /*
 == Degrés de Turing
 */

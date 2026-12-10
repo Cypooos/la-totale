@@ -121,6 +121,34 @@ Un ensemble est dit calculable lorsque sa fonction caractéristique est calculab
 3. Montrer que si $beta$ est un ordinal calculable et $alpha<beta$, alors $alpha$ est calculable.
 4. Montrer que $omega_1^"CK"$ est un ordinal dénombrable, mais qu'il n'est pas calculable.
 
+== ZF dans ZF
+
+Pour $phi$ une formule et $cal(C)$ une classe, on défini _sa relativisation_ à une classe $phi^cal(C)$ par la formule ou chaque quantifiateur a été restraint à la classe $cal(C)$.
+
+Soit $X$ un ensemble, on pose $ "Def"(X) = { {x in X | phi(x,a_1,...,a_k)} : a_1, ..., a_k in X, phi } subset.eq cal(P)(X) $
+$"Def"(X)$ correspond aux ensembles d'élements de $X$ qui sont "définissable" par une formule à valeur dans $X$. On définit par induction transfinie la classe $L$ des ensembles constructible de Godel par 
+$ 
+  L_0 &:= emptyset \
+  L_(alpha +1) &:= "Def"(L_alpha) \
+  L_(alpha) &:= union.big_(gamma < alpha) L_gamma
+$
+
+0. Montrer que $L$ est transitif, croissant (si $alpha <= beta$ alors $L_alpha subset.eq L_beta$), et que $L_alpha inter "Ord" = alpha$.
+1. Montrer que $omega in L_(omega+1)$
+2. Montrer que si $X,Y in L_alpha$, alors il existe un $beta >= alpha$ tel que ${X,Y}, union.big X in L_beta$
+3. Montrer que si $X in L_alpha$, alors il existe un $beta >= alpha$ tel que $cal(P)(X) inter L in L_beta$
+4. Montrer le lemme de réflexion : Pour tout ensemble fini de formules $Psi$ du premier ordre et $alpha$ un ordinal, montrer qu'il existe $beta >= alpha$ tel que pour tout $phi(x_1,...,x_k) in Psi$, pour tout $a_1,...,a_k in L_beta$, on ai
+$ (L, (x_i |-> a_i)_i) tack.rr phi <==> (L_beta, (x_i |-> a_i)_i) tack.rr phi $
+5. Soit $alpha in "Ord"$, $X$ un ensemble, $phi(x,y_1,...,y_k)$ une formule du premier ordre et $a_1,...,a_k in L_alpha$. Montrer qu'il existe un $beta >= alpha$ tel que l'on ai $ { a in X | L tack.rr phi(x,a_1,...,a_k) } in L_beta $
+6. En déduire une propriété similaire pour le schéma d'axiome de remplacement, et en déduire que pour tout axiome $phi in "ZF"$, on a $"ZF" tack phi^L$.
+
+On considère l'axiome $\"V = L\"$ (tout les ensembles sont constructibles). Pour $X$ un ensemble, si $X = { x : phi(x,a_1,...,a_k))}$ avec $a_1,...,a_k in L$, on pose $X^L := {x in L | phi^L (x,a_1,...,a_k))}$.
+
+7. Montrer que pour tout $X in L$, $"Def"(X) = "Def"(X)^L$. en déduire que pour tout $alpha in "Ord"$, $L_alpha^L = L_alpha$
+8. Montrer que $"ZF" tack.r ("ZF" union {V = L})^L$. En déduire que $ "Con"("ZF") <==> "Con"("ZF" union {V = L}) $
+
+//== ZFC + GCH dans ZF
+
 == Forcing pt 1, algèbre de Boole complète
 
 Soit $(PP,<=)$ une relation d'ordre. On appelera les éléments de $PP$ les _conditions de forcing_, et on dira que $q$ est une condition _plus forte_ que $p$ si $q <= p$. On dira que $p$ est _compatible_ avec $q$ (noté $p || q$) s'il existe $r <= p,q$. Sinon, on dira que $p$ est incompatible avec $q$ (que l'on notera $p bot q$).
@@ -129,7 +157,7 @@ On suppose que $(PP,<=)$ respecte :
 - Il existe $bold(1) in PP$ tel que $bold(1)$ soit une _condition maximale_ (i.e. $forall x, x <= bold(1)$)
 - $PP$ est _séparatif_, c'est à dire que pour tout $p lt.eq.not q$ il existe $r <= p$ tel que $r bot q$. 
 
-Poyur $U subset.eq PP$, on pose $arrow.b U = {p in PP | exists u in U, p <= u}$. On défini l'ensemble des ouverts $ cal(O)(PP) := { U subset.eq PP | arrow.b U = U } = {U subset.eq PP | forall p in U, forall q <= p, q in U} $
+Pour $U subset.eq PP$, on pose $arrow.b U = {p in PP | exists u in U, p <= u}$. On défini l'ensemble des ouverts $ cal(O)(PP) := { U subset.eq PP | arrow.b U = U } = {U subset.eq PP | forall p in U, forall q <= p, q in U} $
 
 1. Montrer que $(cal(O)(U),subset.eq)$ forme un lattice complet (i.e. possèdes des sup et inf de taille arbitraire)
 2. Pour $U, V in cal(O)(U)$, on pose 

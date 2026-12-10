@@ -27,21 +27,21 @@ Montrer que les problèmes sont indécidables:
 
 On considère la grammaire $G$ suivante (en gras les symboles non terminaux)~:
 $
-bold(S) --> &"bool f (bool x[]) {" bold(I) " return false ;}"\
-bold(E) --> &"true" | "false" | bold(V) | bold(E) "==" bold(E)  \
-bold(V) --> &"x[i]" &forall i in NN \
-bold(I) --> &"return" bold(E) " ;" | bold(B) | bold(C)\
-bold(B) --> &"while ("bold(E)") {"bold(I)"}"\
-bold(C) --> &"if ("bold(E)") {"bold(I)"} else {"bold(I)"}"
+  bold(S) --> & "bool f (bool x[]) {" bold(I) " return false ;}" \
+  bold(E) --> & "true" | "false" | bold(V) | bold(E) "==" bold(E) \
+  bold(V) --> & "x[i]"                                            & forall i in NN \
+  bold(I) --> & "return" bold(E) " ;" | bold(B) | bold(C) \
+  bold(B) --> & "while ("bold(E)") {"bold(I)"}" \
+  bold(C) --> & "if ("bold(E)") {"bold(I)"} else {"bold(I)"}"
 $
 
-On considère $L_"bool" = L(G)$ et $L_"bool bool"$ le langage engendrée par $G$ sans la dérivation $B$. 
+On considère $L_"bool" = L(G)$ et $L_"bool bool"$ le langage engendrée par $G$ sans la dérivation $B$.
 
 1. Est-ce que le problème suivant est décidable~?
-  - *Entrée:*$kappa in L_"bool bool"$, 
+  - *Entrée:*$kappa in L_"bool bool"$,
   - *Sortie:* Est-ce que $kappa(x)$ termine (avec ou sans erreur) pour tout $x$~?
 2. Soit $eta$ obtenue à partir de $bold(E)$. Montrer qu'il existe une formule $psi_eta$ tel que pour tout $nu$ une valuation, $psi_eta (nu)$  correspond à la valuer de sortie de $eta$ pour $x[i] = nu(X_i)$
-3. Donner une formule équivalente à ce code 
+3. Donner une formule équivalente à ce code
   ```c
   if (x[0]) {
     if (x[0] == x[1]) {return false;}
@@ -51,13 +51,13 @@ On considère $L_"bool" = L(G)$ et $L_"bool bool"$ le langage engendrée par $G$
   }
   ```
 4. Est-ce que le problème suivant est décidable~?
-  - *Entrée:*$kappa in L_"bool"$, 
+  - *Entrée:*$kappa in L_"bool"$,
   - *Sortie:* Est-ce que $kappa(x)$ termine pour tout $x$~?
 5. Est-ce que le problème suivant est décidable~?
-  - *Entrée:*$kappa in L_"bool"$, 
+  - *Entrée:*$kappa in L_"bool"$,
   - *Sortie:* Est-ce qu'il existe $x$ tel que $kappa(x)$ termine~?
 
-== Entrée bornée 
+== Entrée bornée
 Montrer que le problème suivant est indécidable:
 - *Entrée:* Une fonction calculable $P : NN -> NN$ qui termine toujours.
 - *Sortie:* Est-ce qu'il existe un $n$ tel que $P(n) = 0$~?
@@ -92,12 +92,12 @@ Donner un code OCaml non vide $w in "ASCII"^*$ tel que l'exécution de ce code a
 
 1. Rappeler la représentation binaire des flottants en machine.
 
-Les flottants machine ne peuvent pas représenter tout les nombres décimaux qui existe, et encore moins tout les réel. On introduit ici une autre manière de représenter plus de réels via des fonctions. 
+Les flottants machine ne peuvent pas représenter tout les nombres décimaux qui existe, et encore moins tout les réel. On introduit ici une autre manière de représenter plus de réels via des fonctions.
 
 Un réel $x in [0,1[$ est dit _calculable au sens de Cauchy_ s'il existe un programme $P : NN -> QQ$
 tel que, pour tout $n in NN$,
 $
-abs(P(n) - x) <= 2^(-n).
+  abs(P(n) - x) <= 2^(-n).
 $
 On dit alors que $P$ est un _nom de Cauchy_ de $x$. On note $KK$ l'ensemble des réels calculables.
 
@@ -112,7 +112,7 @@ On dit qu'un problème de décision est _semi-décidable_ s'il existe un algorit
 - $A$ répond VRAI sur toutes les instances positives
 - $A$ répond FAUX ou ne termine pas sur toutes les instances négatives.
 
-5. Montrer que le problème suivant est semi-décidable : 
+5. Montrer que le problème suivant est semi-décidable :
   - *Entrée:* $x,y in [0;1[$ représenté par leur nom de Cauchy.
   - *Sortie* Est-ce que $x < y$ ?
 6. Montrer qu'il existe des réels qui ne sont pas calculable.
@@ -123,18 +123,22 @@ On étudie maintenant les réels calculable sur tout $RR$ et pas que $[0;1[$. On
 8. $(*)$ Est-ce qu'il existe un algorithme $A : NN --> KK$ tel que $(A(n))_(n in NN)$ forme une base de $KK$ en tant que $QQ$-espace vectoriel?
 
 
-== Représentation d'ensembles infini 
+== Représentation d'ensembles infini #footnote[Sujet de Codaline, avec des questions mergée de InfoF 2020 proposées par Milan-Torres]
 
-On se propose ici de créer une structure de données permettant de représenter un ensemble infini sous la forme d’une fonction de `'a -> bool` déterministe et qui *termine toujours*. On définit donc le type suivant en OCaml:
+On se propose ici de créer une structure de données permettant de représenter un ensemble (fini ou infini) de `'a` sous la forme d’une fonction de `'a -> bool` déterministe et qui *termine toujours*. On définit donc le type suivant en OCaml:
 
 ```ml
 type 'a set = 'a -> bool;;
 ```
 
-1. Donner un ensemble $A subset.eq NN$ que l’on ne pourra pas représenter avec notre structure. Le nombre d’ensembles non représentable est-t’il fini~? Dénombrable~? Indénombrable~?
-2. Montrer que la fonction ```ml val is_empty: int set -> bool``` qui à un ensemble donné indique s'il est vide ou non n'est pas calculable.
-3. Soit ```ml val P: int set set```, montrer qu’il existe un $N in NN$ tel que pour tout ```ml val x: int set```, dans le calcul de `P x`, `P` n'évalue `x` que sur entrées inférieure à $N$. Est-ce vrai avec ```ml val P: (int -> int) set```~?
-4. ($*$) Montrer que la fonction ```ml val is_empty: int set set -> bool``` qui à un ```ml int set set``` donné indique s'il est vide ou non est calculable.
+On dit qu'un ensemble $U subset.eq NN$ est représentable s'il existe une fonction `f : int set` qui le représente (on ignorera les considérations concernant la finitude du type `int` en OCaml).
+1. Montrer que $NN$, $2 NN = { 2 n : n in NN}$ et $PP := { p in NN | p "est un nombre premier"}$ sont des ensembles représentables.
+2. Donner un ensemble $A subset.eq NN$ que l’on ne pourra pas représenter avec notre structure. Le nombre d’ensembles non représentable est-t’il fini~? Dénombrable~? Indénombrable~?
+3. Montrer que la fonction ```ml val is_empty: int set -> bool``` qui à un ensemble donné indique s'il est vide ou non n'est pas calculable.
+4. Soit $U subset.eq NN$ un ensemble représenté par ```ml val u : int set```, et soit ```val h: int -> int``` une fonction terminant sur toute entrée, montrer que l'image réciproque $h^(-1)(U)$ de $U$ est représentable, avec $h$ la fonction représenté par `h`.
+5. Soit ```ml val P: int set set```, montrer qu’il existe un $N in NN$ tel que pour tout ```ml val x: int set```, dans le calcul de `P x`, `P` n'évalue `x` que sur entrées inférieure à $N$. Est-ce vrai avec ```ml val P: (int -> int) set```~?
+6. ($*$) Montrer que la fonction ```ml val is_empty: int set set -> bool``` qui à un ```ml int set set``` donné indique s'il est vide ou non est calculable.
+
 /*
 == Degrés de Turing
 */

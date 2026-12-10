@@ -74,7 +74,7 @@ Montrer que si $G, G'$ sont deux graphes respectant la _propriété de Rado_, al
 On considère ZFC avec l'axiome de fondation que l'on suppose consistante. Soit $M$ un modèle de ZFC. Par Lowenheim Skolem on suppose que $M$ est dénombrable. On écrit $M = (V,E)$ avec $ E = {(x,y) in V^2 | x scripts(in)_M y}. $
 On considère $overline(M)$ le symétrique de $M$ : c'est le graphe $(V,overline(E))$ avec $E = E union {(x,y) : (y,x) in E}$.
 
-Montrer que $overline(M)$ est le graphe de Rado. On pourra considerer ${u_M : u in U} union {{v_M : v in V}} in M$.
+Montrer que $overline(M)$ est le graphe de Rado. _Ind:_ On pourra considerer ${u_M : u in U} union {{v_M : v in V}} in M$.
 
 == Nains et Axiome du Choix
 
@@ -147,7 +147,7 @@ On considère l'axiome $\"V = L\"$ (tout les ensembles sont constructibles). Pou
 7. Montrer que pour tout $X in L$, $"Def"(X) = "Def"(X)^L$. en déduire que pour tout $alpha in "Ord"$, $L_alpha^L = L_alpha$
 8. Montrer que $"ZF" tack.r ("ZF" union {V = L})^L$. En déduire que $ "Con"("ZF") <==> "Con"("ZF" union {V = L}) $
 
-//== ZFC + GCH dans ZF
+// == Equiconsistance de ZF et ZFC + GCH
 
 == Forcing pt 1, algèbre de Boole complète
 

@@ -179,11 +179,10 @@ On considère le problème NONEMPTY-REGULAR-INTERSECTION suivant:
 ]
 
 1. Donner une instance du problème tel que le plus petit mot dans l'intersection est de longueur exponentielle en la taille de l'entrée.
-2. Montrer que si $Sigma = {a}$ alors le problème est polynomial.
-3. Montrer que NONEMPTY-REGULAR-INTERSECTION est NP-dur à partir de 3-SAT.
+2. Montrer que NONEMPTY-REGULAR-INTERSECTION est NP-dur à partir de 3-SAT.
 
 _Ce problème est PSPACE-Complet! Voir https://en.wikipedia.org/wiki/Intersection_non-emptiness_problem _
-
+// Si Sigma = {a}, est-ce que le problème est P ?
 == Sheffer
 
 On définit l'opréateur de sheffer $X arrow.t Y := not (X and Y)$ et l'opérateur $X xor Y := (X or Y) and (not X or not Y)$. Indiquer si les problèmes suivant sont Np-Complet ou Polynomial:

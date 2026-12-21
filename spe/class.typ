@@ -182,7 +182,7 @@ On considère le problème NONEMPTY-REGULAR-INTERSECTION suivant:
 2. Montrer que NONEMPTY-REGULAR-INTERSECTION est NP-dur à partir de 3-SAT.
 
 _Ce problème est PSPACE-Complet! Voir https://en.wikipedia.org/wiki/Intersection_non-emptiness_problem _
-// Si Sigma = {a}, est-ce que le problème est P ?
+// Si Sigma = {a}, est-ce que le problème est P ? non 
 == Sheffer
 
 On définit l'opréateur de sheffer $X arrow.t Y := not (X and Y)$ et l'opérateur $X xor Y := (X or Y) and (not X or not Y)$. Indiquer si les problèmes suivant sont Np-Complet ou Polynomial:
